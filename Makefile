@@ -135,6 +135,7 @@ UPROGS=\
     $U/_getfilenumtest\
 	$U/_forktest\
 	$U/_symlinktest\
+	$U/_symlinkTestv2\
 	$U/_grep\
 	$U/_init\
 	$U/_kill\

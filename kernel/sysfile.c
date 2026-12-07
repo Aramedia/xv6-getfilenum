@@ -389,40 +389,28 @@ sys_open(void)
       return -1;
     }
     ilock(ip);
-    // Follow a symbolic link.
 
-    if(ip->type == T_SYMLINK)
-
+    // Follow a chain of symbolic links.
+    while(ip->type == T_SYMLINK)
     {
-
       n = readi(ip, 0, (uint64)target, 0, sizeof(target));
 
       if(n <= 0 || target[n - 1] != '\0')
-
       {
-
         iunlockput(ip);
-
         end_op();
-
         return -1;
-
       }
 
       iunlockput(ip);
 
       if((ip = namei(target)) == 0)
-
       {
-
         end_op();
-
         return -1;
-
       }
 
       ilock(ip);
-
     }
     if (ip->type == T_DIR && omode != O_RDONLY) {
       iunlockput(ip);
@@ -431,11 +419,6 @@ sys_open(void)
     }
   }
 
-  if (ip->type == T_DEVICE && (ip->major < 0 || ip->major >= NDEV)) {
-    iunlockput(ip);
-    end_op();
-    return -1;
-  }
 
   if ((f = filealloc()) == 0 || (fd = fdalloc(f)) < 0) {
     if (f)
