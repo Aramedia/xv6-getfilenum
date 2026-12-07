@@ -132,8 +132,9 @@ mkfs/mkfs: mkfs/mkfs.c $K/fs.h $K/param.h
 UPROGS=\
 	$U/_cat\
 	$U/_echo\
-        $U/_getfilenumtest\
+    $U/_getfilenumtest\
 	$U/_forktest\
+	$U/_symlinktest\
 	$U/_grep\
 	$U/_init\
 	$U/_kill\

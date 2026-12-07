@@ -88,6 +88,7 @@ extern uint64 sys_pipe(void);
 extern uint64 sys_read(void);
 extern uint64 sys_kill(void);
 extern uint64 sys_getfilenum(void);
+extern uint64 sys_symlink(void);
 extern uint64 sys_exec(void);
 extern uint64 sys_fstat(void);
 extern uint64 sys_chdir(void);
@@ -116,6 +117,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_read]    = sys_read,
   [SYS_kill]    = sys_kill,
   [SYS_getfilenum] = sys_getfilenum,
+  [SYS_symlink] =  sys_symlink,
   [SYS_exec]    = sys_exec,
   [SYS_fstat]   = sys_fstat,
   [SYS_chdir]   = sys_chdir,
