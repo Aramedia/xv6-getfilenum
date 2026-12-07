@@ -370,6 +370,7 @@ sys_open(void)
   struct inode *ip;
   int n;
   char target[MAXPATH];
+  int depth = 0;
 
   argint(1, &omode);
   if ((n = argstr(0, path, MAXPATH)) < 0)
@@ -393,6 +394,16 @@ sys_open(void)
     // Follow a chain of symbolic links.
     while(ip->type == T_SYMLINK)
     {
+      // Prevent infinite traversal of circular symbolic links.
+      if(depth >= 10)
+      {
+        iunlockput(ip);
+        end_op();
+        return -1;
+      }
+
+      depth++;
+
       n = readi(ip, 0, (uint64)target, 0, sizeof(target));
 
       if(n <= 0 || target[n - 1] != '\0')
